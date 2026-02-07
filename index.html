@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rose Day 🌹</title>
+
+<style>
+body{
+  margin:0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg,#ff758c,#ff7eb3);
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+h1{
+  color:#fff;
+  margin-bottom:5px;
+}
+
+.sub{
+  color:#fff;
+  opacity:0.9;
+  margin-bottom:25px;
+}
+
+.garden{
+  display:grid;
+  grid-template-columns:repeat(3,90px);
+  gap:18px;
+}
+
+.rose{
+  width:90px;
+  height:90px;
+  border-radius:50%;
+  background: radial-gradient(circle at top,#ff4d6d,#c9184a);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:36px;
+  cursor:pointer;
+  box-shadow:0 10px 20px rgba(0,0,0,0.25);
+  transition:transform 0.3s;
+}
+
+.rose:active{
+  transform:scale(0.85);
+}
+
+.popup{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.55);
+  display:none;
+  align-items:center;
+  justify-content:center;
+}
+
+.card{
+  background:#fff;
+  border-radius:20px;
+  padding:25px;
+  width:85%;
+  max-width:330px;
+  text-align:center;
+  animation:pop 0.4s ease;
+}
+
+@keyframes pop{
+  from{transform:scale(0.7);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+.card h2{
+  color:#c9184a;
+}
+
+.card p{
+  color:#444;
+  font-size:15px;
+  line-height:1.5;
+}
+
+.btn{
+  margin-top:15px;
+  padding:8px 18px;
+  border:none;
+  background:#c9184a;
+  color:#fff;
+  border-radius:20px;
+  cursor:pointer;
+}
+
+.yesno{
+  display:flex;
+  gap:15px;
+  justify-content:center;
+  margin-top:20px;
+}
+
+.yes{
+  background:#2ecc71;
+}
+
+.no{
+  background:#e74c3c;
+  position:relative;
+  transition:all 0.2s ease;
+}
+
+/* ❤️ Heart burst */
+.hearts{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+}
+
+.heart{
+  position:absolute;
+  font-size:24px;
+  animation:floatUp 2s ease forwards;
+}
+
+@keyframes floatUp{
+  from{transform:translateY(0) scale(1);opacity:1}
+  to{transform:translateY(-150px) scale(1.8);opacity:0}
+}
+
+/* 🌹 Falling roses */
+.rose-fall{
+  position:fixed;
+  top:-30px;
+  font-size:26px;
+  animation:fall 4s linear forwards;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh) rotate(360deg);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Happy Rose Day 🌹</h1>
+<div class="sub">Tap the roses, Madam 💖</div>
+
+<div class="garden">
+  <div class="rose" onclick="openRose()">🌹</div>
+  <div class="rose" onclick="openRose()">🌹</div>
+  <div class="rose" onclick="openRose()">🌹</div>
+  <div class="rose" onclick="openRose()">🌹</div>
+  <div class="rose" onclick="openRose()">🌹</div>
+  <div class="rose" onclick="openRose()">🌹</div>
+  <div class="rose" onclick="openRose()">🌹</div>
+  <div class="rose" onclick="openRose()">🌹</div>
+  <div class="rose" onclick="openRose()">🌹</div>
+</div>
+
+<div class="popup" id="popup">
+  <div class="card" id="card"></div>
+</div>
+
+<div class="hearts" id="effects"></div>
+
+<script>
+let count = 0;
+
+const messages = [
+  "Madam 🌹, you make ordinary days feel special.",
+  "Madam 💖, your smile is my favorite place.",
+  "Madam 🌸, every moment with you feels warm.",
+  "Madam 🌹, you’re the calm in my chaos.",
+  "Madam 💫, you make my world brighter.",
+  "Madam 🌷, even silence feels good with you.",
+  "Madam ❤️, you are truly one of a kind.",
+  "Madam 🌹, I feel lucky every time I think of you.",
+  "Madam 💕, this rose carries all my feelings."
+];
+
+function openRose(){
+  const popup = document.getElementById("popup");
+  const card = document.getElementById("card");
+  popup.style.display = "flex";
+
+  if(count < messages.length){
+    card.innerHTML = `
+      <h2>🌹</h2>
+      <p>${messages[count]}</p>
+      <button class="btn" onclick="closePop()">Next</button>
+    `;
+    count++;
+  } else {
+    card.innerHTML = `
+      <h2>One Last Question 💭</h2>
+      <p><b>Madam 🌹, will you become my personal rose?</b></p>
+      <div class="yesno">
+        <button class="btn yes" onclick="answerYes()">Yes</button>
+        <button class="btn no" id="noBtn">No</button>
+      </div>
+    `;
+    setTimeout(setNoBtn,100);
+  }
+}
+
+function closePop(){
+  document.getElementById("popup").style.display = "none";
+}
+
+function answerYes(){
+  const card = document.getElementById("card");
+  const effects = document.getElementById("effects");
+
+  if(navigator.vibrate){
+    navigator.vibrate([200,100,200,100,300]);
+  }
+
+  for(let i=0;i<20;i++){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="💖";
+    h.style.left=Math.random()*100+"vw";
+    h.style.bottom="20px";
+    effects.appendChild(h);
+    setTimeout(()=>h.remove(),2000);
+  }
+
+  for(let i=0;i<15;i++){
+    const r=document.createElement("div");
+    r.className="rose-fall";
+    r.innerHTML="🌹";
+    r.style.left=Math.random()*100+"vw";
+    r.style.animationDuration=(3+Math.random()*2)+"s";
+    document.body.appendChild(r);
+    setTimeout(()=>r.remove(),5000);
+  }
+
+  card.innerHTML=`
+    <h2>🌹💖🌹</h2>
+    <p>
+      Madam ❤️,<br>
+      you just made my heart bloom forever.<br>
+      This rose belongs only to you 🌹✨
+    </p>
+    <button class="btn" onclick="closePop()">Close</button>
+  `;
+}
+
+function setNoBtn(){
+  const noBtn=document.getElementById("noBtn");
+  if(!noBtn) return;
+
+  function move(){
+    const x=Math.random()*200-100;
+    const y=Math.random()*200-100;
+    noBtn.style.transform=`translate(${x}px,${y}px)`;
+  }
+
+  noBtn.addEventListener("mouseover",move);
+  noBtn.addEventListener("touchstart",move);
+}
+</script>
+
+</body>
+</html>
